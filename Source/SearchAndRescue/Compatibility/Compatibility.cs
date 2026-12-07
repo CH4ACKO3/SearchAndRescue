@@ -511,6 +511,39 @@ namespace SearchAndRescue
             }
         }
 
+        private static readonly Lazy<Func<MedicalCareCategory, ThingDef, bool>> ExtendedMedicineAllows =
+            new Lazy<Func<MedicalCareCategory, ThingDef, bool>>(() =>
+            {
+                var type = AppDomain.CurrentDomain.GetAssemblies()
+                    .Select(assembly => assembly.GetType("XGG_ModMedicineCarryFix.MedicineEvaluation", false))
+                    .FirstOrDefault(candidate => candidate != null);
+                var method = type?.GetMethod("Allows", BindingFlags.Static | BindingFlags.NonPublic,
+                    null, new[] { typeof(MedicalCareCategory), typeof(ThingDef) }, null);
+                return method?.ReturnType == typeof(bool)
+                    ? (Func<MedicalCareCategory, ThingDef, bool>)Delegate.CreateDelegate(
+                        typeof(Func<MedicalCareCategory, ThingDef, bool>), method, false)
+                    : null;
+            });
+
+        private static bool AllowsMedicineAtCare(MedicalCareCategory care, ThingDef medicine)
+        {
+            if (care <= MedicalCareCategory.Best)
+                return care.AllowsMedicine(medicine);
+
+            // Mod Medicine Fix encodes custom choices above Best. Avoid substituting a medicine
+            // when the provider cannot evaluate the saved policy.
+            try
+            {
+                return ExtendedMedicineAllows.Value?.Invoke(care, medicine) == true;
+            }
+            catch (Exception exception)
+            {
+                Log.WarningOnce("[Search and Rescue] Extended medical-care lookup failed: " +
+                                exception.GetBaseException().Message, 782150641);
+                return false;
+            }
+        }
+
         public static bool AllowsMedicine(Pawn patient, ThingDef medicineDef)
         {
             if (medicineDef == null)
@@ -528,10 +561,10 @@ namespace SearchAndRescue
 
                 return detailed
                     ? categories.Contains(MedicineCareCategory(medicineDef))
-                    : categories[0].AllowsMedicine(medicineDef);
+                    : AllowsMedicineAtCare(categories[0], medicineDef);
             }
 
-            return EffectiveMedicalCare(patient).AllowsMedicine(medicineDef);
+            return AllowsMedicineAtCare(EffectiveMedicalCare(patient), medicineDef);
         }
 
         public static bool AllowsMedicine(Pawn patient, Thing medicine)
@@ -550,10 +583,10 @@ namespace SearchAndRescue
                 }
 
                 MedicalCareCategory category = ChooseYourMedicineCategory(medicine);
-                return detailed ? categories.Contains(category) : categories[0].AllowsMedicine(medicine.def);
+                return detailed ? categories.Contains(category) : AllowsMedicineAtCare(categories[0], medicine.def);
             }
 
-            return EffectiveMedicalCare(patient).AllowsMedicine(medicine.def);
+            return AllowsMedicineAtCare(EffectiveMedicalCare(patient), medicine.def);
         }
 
         public static bool AllowsMedicalDevices(Pawn patient)
