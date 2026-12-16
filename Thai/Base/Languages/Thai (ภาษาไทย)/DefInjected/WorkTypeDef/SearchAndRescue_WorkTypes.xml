@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SAR_FieldRescue.description>ประสานงานการคัดแยกผู้ป่วยในสนามรบ การประคองอาการ การส่งเสบียงการแพทย์ การจับตัว และการลำเลียง ประเภทงานนี้กำหนดลำดับความสำคัญโดยรวมของการช่วยเหลือในสนามรบ ต้องเปิดงานรักษา ขนย้าย และงานอื่นที่เกี่ยวข้องด้วย ตัวละครจึงจะทำงานแต่ละขั้นได้</SAR_FieldRescue.description>
+  <SAR_FieldRescue.gerundLabel>ช่วยเหลือภาคสนาม</SAR_FieldRescue.gerundLabel>
+  <SAR_FieldRescue.labelShort>ช่วยเหลือภาคสนาม</SAR_FieldRescue.labelShort>
+  <SAR_FieldRescue.pawnLabel>ผู้ช่วยเหลือภาคสนาม</SAR_FieldRescue.pawnLabel>
+  <SAR_FieldRescue.verb>ช่วยเหลือ</SAR_FieldRescue.verb>
+</LanguageData>

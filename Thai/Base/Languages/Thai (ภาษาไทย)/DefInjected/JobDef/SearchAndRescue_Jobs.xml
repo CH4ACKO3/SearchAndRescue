@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SAR_CaptureInPlace.reportString>กำลังจับตัว TargetA ตรงจุด</SAR_CaptureInPlace.reportString>
+  <SAR_DeliverMedicalSupply.reportString>กำลังส่งเสบียงการแพทย์ให้ TargetB</SAR_DeliverMedicalSupply.reportString>
+  <SAR_EvacuateToPoint.reportString>กำลังลำเลียง TargetA</SAR_EvacuateToPoint.reportString>
+  <SAR_RestockMedicalKit.reportString>กำลังเก็บเสบียงการแพทย์สนามรบให้ TargetB</SAR_RestockMedicalKit.reportString>
+  <SAR_WaitForFieldTreatment.reportString>กำลังรอข้าง TargetA เพื่อรักษาภาคสนาม</SAR_WaitForFieldTreatment.reportString>
+</LanguageData>

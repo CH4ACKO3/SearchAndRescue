@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SAR_ExtractionRecovery.label>พักการให้เลือดหลังสกัดฮีโมเจน</SAR_ExtractionRecovery.label>
+  <SAR_ExtractionRecovery.description>SAR จะไม่ให้เลือดหรือน้ำเกลือจนกว่าอาการเสียเลือดจะหายสนิท การช่วยเหลือและการดูแลทางการแพทย์อื่นยังทำได้ตามปกติ ใช้คำสั่ง ให้เลือดต่อ ของตัวละครเพื่อยกเลิกข้อจำกัดนี้ก่อนกำหนด</SAR_ExtractionRecovery.description>
+</LanguageData>

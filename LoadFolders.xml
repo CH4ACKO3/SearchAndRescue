@@ -2,8 +2,18 @@
 <loadFolders>
 	<v1.6>
 		<li>/</li>
+		<li IfModNotActive="Mennz.RimWorldThai.SearchAndRescue">Thai/Base</li>
+		<li IfModActive="ludeon.rimworld.biotech" IfModNotActive="Mennz.RimWorldThai.SearchAndRescue">Thai/Biotech</li>
+		<li IfModActive="DarthSergeant.NurseJob,FrozenSnowFox.ComplexJobs">Thai/Nursing</li>
+		<li IfModActive="RH2.BCD.CASEVAC">Thai/Casevac</li>
+		<li IfModActive="AzraelGodKing.Strata">Thai/Strata</li>
 	</v1.6>
 	<v1.7>
 		<li>/</li>
+		<li IfModNotActive="Mennz.RimWorldThai.SearchAndRescue">Thai/Base</li>
+		<li IfModActive="ludeon.rimworld.biotech" IfModNotActive="Mennz.RimWorldThai.SearchAndRescue">Thai/Biotech</li>
+		<li IfModActive="DarthSergeant.NurseJob,FrozenSnowFox.ComplexJobs">Thai/Nursing</li>
+		<li IfModActive="RH2.BCD.CASEVAC">Thai/Casevac</li>
+		<li IfModActive="AzraelGodKing.Strata">Thai/Strata</li>
 	</v1.7>
 </loadFolders>

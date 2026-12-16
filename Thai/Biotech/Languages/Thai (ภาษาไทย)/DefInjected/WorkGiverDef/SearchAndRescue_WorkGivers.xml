@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SAR_RepairMarkedMech.label>ซ่อมเมคที่ทำเครื่องหมายไว้</SAR_RepairMarkedMech.label>
+  <SAR_RepairMarkedMech.gerund>ซ่อม</SAR_RepairMarkedMech.gerund>
+  <SAR_RepairMarkedMech.verb>ซ่อม</SAR_RepairMarkedMech.verb>
+  <SAR_RescueMarkedParamedic.label>ลำเลียงผู้บาดเจ็บในสนามรบที่ทำเครื่องหมายไว้</SAR_RescueMarkedParamedic.label>
+  <SAR_RescueMarkedParamedic.gerund>ลำเลียง</SAR_RescueMarkedParamedic.gerund>
+  <SAR_RescueMarkedParamedic.verb>ลำเลียง</SAR_RescueMarkedParamedic.verb>
+</LanguageData>

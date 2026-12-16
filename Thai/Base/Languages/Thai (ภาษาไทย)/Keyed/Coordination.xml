@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SAR_Settings_Section_CoordinationCost>รายละเอียดการประสานงาน</SAR_Settings_Section_CoordinationCost>
+  <SAR_Settings_FastRescue>จัดสรรการช่วยเหลือแบบเร็ว (ทดลอง)</SAR_Settings_FastRescue>
+  <SAR_Settings_FastRescue_Desc>ให้ความสำคัญกับผู้ป่วยเร่งด่วนก่อน และเทียบผู้ช่วยเหลือที่อยู่ใกล้เพียงไม่กี่คนก่อน ถ้าไม่มีใครช่วยได้จึงขยายการค้นหา การมอบหมายผู้ช่วยเหลือและลำดับการรักษาอาจเปลี่ยนไป การเทียบน้อยลงไม่ได้รับประกันว่าประสิทธิภาพโดยรวมจะดีขึ้น ปิดไว้เป็นค่าเริ่มต้น</SAR_Settings_FastRescue_Desc>
+  <SAR_Settings_SimpleLogistics>ลดความซับซ้อนของการขนส่งและเสบียง (ทดลอง)</SAR_Settings_SimpleLogistics>
+  <SAR_Settings_SimpleLogistics_Desc>มอบหมายการขนส่ง การส่งต่อ และการส่งเสบียงตามความเร่งด่วนของผู้ป่วย โดยเทียบผู้ช่วยเหลือน้อยลง ระยะเดินและเวลารออาจเพิ่มขึ้น การเปิดตัวเลือกลดความซับซ้อนหลายตัวพร้อมกันอาจทำให้ประสิทธิภาพโดยรวมลดลงด้วย การตรวจสิทธิ์ถือครองทรัพยากรยังทำงานอยู่ ปิดไว้เป็นค่าเริ่มต้น</SAR_Settings_SimpleLogistics_Desc>
+  <SAR_Settings_SimpleMedicine>เทียบแหล่งเวชภัณฑ์น้อยลง</SAR_Settings_SimpleMedicine>
+  <SAR_Settings_SimpleMedicine_Desc>จำกัดการค้นหาเวชภัณฑ์ปกติไว้ที่แหล่งที่ใช้ได้สี่แหล่ง โดยตรวจเวชภัณฑ์ที่พกอยู่และที่อยู่ใกล้ก่อน เสบียงที่ส่งมาให้ หัตถการฉุกเฉินพิเศษ และข้อจำกัดการรักษาพยาบาลยังทำงานอยู่ Smart Medicine และ Choose Your Medicine ยังเลือกเวชภัณฑ์ตามเดิม คุณภาพและปริมาณที่ใช้อาจเปลี่ยนไป ปิดไว้เป็นค่าเริ่มต้น</SAR_Settings_SimpleMedicine_Desc>
+  <SAR_Settings_MissionKits>เก็บเวชภัณฑ์ไว้สำหรับผู้ป่วยหลายคน</SAR_Settings_MissionKits>
+  <SAR_Settings_MissionKits_Desc>นำเวชภัณฑ์เพิ่มจากจุดรับที่เลือกไปให้ผู้ป่วยที่อยู่ใกล้กัน ถ้าปิดตัวเลือกนี้อาจต้องเดินไปเอาเสบียงหลายรอบขึ้น แต่ผลต่อประสิทธิภาพโดยตรงมักมีน้อย เปิดไว้เป็นค่าเริ่มต้น</SAR_Settings_MissionKits_Desc>
+</LanguageData>

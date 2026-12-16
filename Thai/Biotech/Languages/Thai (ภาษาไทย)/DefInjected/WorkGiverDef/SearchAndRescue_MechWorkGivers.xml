@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SAR_MechFieldRescueDoctor.label>ประสานการรักษาภาคสนามของเมค</SAR_MechFieldRescueDoctor.label>
+  <SAR_MechFieldRescueDoctor.gerund>ประคองอาการ</SAR_MechFieldRescueDoctor.gerund>
+  <SAR_MechFieldRescueDoctor.verb>ประคองอาการ</SAR_MechFieldRescueDoctor.verb>
+  <SAR_MechFieldRescueHauling.label>ประสานการลำเลียงภาคสนามของเมค</SAR_MechFieldRescueHauling.label>
+  <SAR_MechFieldRescueHauling.gerund>ลำเลียง</SAR_MechFieldRescueHauling.gerund>
+  <SAR_MechFieldRescueHauling.verb>ลำเลียง</SAR_MechFieldRescueHauling.verb>
+</LanguageData>

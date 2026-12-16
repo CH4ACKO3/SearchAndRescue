@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SAR_AutomaticRoutineTreat.label>ประสานการรักษาตามปกติแบบอัตโนมัติ</SAR_AutomaticRoutineTreat.label>
+  <SAR_AutomaticRoutineTreat.gerund>รักษา</SAR_AutomaticRoutineTreat.gerund>
+  <SAR_AutomaticRoutineTreat.verb>รักษา</SAR_AutomaticRoutineTreat.verb>
+  <SAR_CaptureMarked.label>จับตัวผู้บาดเจ็บในสนามรบที่ทำเครื่องหมายไว้</SAR_CaptureMarked.label>
+  <SAR_CaptureMarked.gerund>จับตัว</SAR_CaptureMarked.gerund>
+  <SAR_CaptureMarked.verb>จับตัว</SAR_CaptureMarked.verb>
+  <SAR_FollowupTreatMarked.label>ประสานการรักษาต่อเนื่อง</SAR_FollowupTreatMarked.label>
+  <SAR_FollowupTreatMarked.gerund>รักษา</SAR_FollowupTreatMarked.gerund>
+  <SAR_FollowupTreatMarked.verb>รักษา</SAR_FollowupTreatMarked.verb>
+  <SAR_RescueMarkedHauling.label>ลำเลียงผู้บาดเจ็บในสนามรบที่ทำเครื่องหมายไว้</SAR_RescueMarkedHauling.label>
+  <SAR_RescueMarkedHauling.gerund>ลำเลียง</SAR_RescueMarkedHauling.gerund>
+  <SAR_RescueMarkedHauling.verb>ลำเลียง</SAR_RescueMarkedHauling.verb>
+  <SAR_TreatMarked.label>ประสานการรักษาภาวะเลือดออกและเหตุฉุกเฉินอื่น</SAR_TreatMarked.label>
+  <SAR_TreatMarked.gerund>ประคองอาการ</SAR_TreatMarked.gerund>
+  <SAR_TreatMarked.verb>ประคองอาการ</SAR_TreatMarked.verb>
+</LanguageData>

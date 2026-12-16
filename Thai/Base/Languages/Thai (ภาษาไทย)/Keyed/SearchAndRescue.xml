@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ModName>Search and Rescue</ModName>
+  <ModDescription>สั่งการรักษา การช่วยเหลือ และการจับตัวในสนามรบเป็นชุด ทำเครื่องหมายมนุษย์หรือสัตว์ที่ไม่เป็นศัตรูหลายตัวพร้อมกัน แล้วให้ผู้ช่วยเหลือทำตามขั้นที่สั่งไว้ในลำดับที่ปลอดภัยและคาดเดาได้</ModDescription>
+  <SAR_RescueAll_Label>ช่วยเหลือทั้งหมด</SAR_RescueAll_Label>
+  <SAR_RescueAll_Desc>คลิกซ้ายเพื่อทำเครื่องหมายตัวละครของอาณานิคมและพันธมิตรทุกรายที่เข้าข่ายบนแผนที่นี้ คลิกขวาเพื่อเลือกศัตรูที่หมดสภาพ หรือทุกฝ่าย (รวมฝ่ายที่เป็นกลาง) จะใช้การจับตัว การรักษา และการช่วยเหลือตามความเหมาะสม ด้วยกฎเดียวกับ ค้นหาและช่วยเหลือ ข้ามเป้าหมายที่อยู่ในหมอกและที่มีคำสั่งอยู่แล้ว เป็นคำสั่งแบบครั้งเดียว</SAR_RescueAll_Desc>
+  <SAR_RescueAll_Friendly>ฝ่ายมิตรทั้งหมด ({0})</SAR_RescueAll_Friendly>
+  <SAR_RescueAll_Hostile>ศัตรูที่หมดสภาพทั้งหมด ({0})</SAR_RescueAll_Hostile>
+  <SAR_RescueAll_Everyone>ทุกฝ่าย รวมฝ่ายที่เป็นกลาง ({0})</SAR_RescueAll_Everyone>
+  <SAR_RescueAll_Result>Search and Rescue: ทำเครื่องหมายแล้ว {0} ราย</SAR_RescueAll_Result>
+  <SAR_Command_Label>ค้นหาและช่วยเหลือ</SAR_Command_Label>
+  <SAR_MechResponder_Label>ร่วมช่วยเหลือภาคสนาม</SAR_MechResponder_Label>
+  <SAR_MechResponder_Desc>มอบหมายเมคตัวนี้ให้ ค้นหาและช่วยเหลือ เมคการแพทย์จะประคองอาการและลำเลียงผู้บาดเจ็บ เมคขนของจะส่งเสบียงการแพทย์และลำเลียงผู้บาดเจ็บ ใช้ประเภทงานของเกมที่เปิดไว้ และทำตามโหมดการทำงาน ความต้องการพลังงาน พื้นที่ที่อนุญาต และคำสั่งของผู้เล่น</SAR_MechResponder_Desc>
+  <SAR_Command_Desc>โดยค่าเริ่มต้นจะทำเครื่องหมายทุกขั้นที่ใช้ได้ตามลำดับที่ปลอดภัย: จับตัว รักษาภาคสนาม แล้วช่วยเหลือ คลิกขวาเพื่อเลือกขั้นเดียว หรือตั้งค่าจุดช่วยเหลือ</SAR_Command_Desc>
+  <SAR_Command_All>ทั้งหมด: จับตัว + รักษา + ช่วยเหลือ</SAR_Command_All>
+  <SAR_ClearAllOrders>ล้างคำสั่งค้นหาและช่วยเหลือทั้งหมด ({0})</SAR_ClearAllOrders>
+  <SAR_Treat_Label>รักษาภาคสนาม</SAR_Treat_Label>
+  <SAR_Treat_Desc>เฝ้าดูมนุษย์และสัตว์ที่ไม่เป็นศัตรูเพื่อรักษาในสนามรบ บาดแผลที่อันตรายถึงชีวิตจะได้รับการประคองอาการก่อน แล้วบาดแผลที่เหลือจะอยู่ในสายงานลำดับต่ำกว่าภายใน ช่วยเหลือภาคสนาม แท็บ งาน เป็นตัวกำหนดว่าจะทำ ช่วยเหลือภาคสนาม หรือ รักษา ก่อน ถ้าตั้งลำดับความสำคัญเท่ากัน ช่วยเหลือภาคสนาม จะได้ทำก่อน เมื่อใช้คู่กับการช่วยเหลือ จะเฝ้าดูต่อไปจนส่งตัวถึงที่ปลอดภัย และขัดการลำเลียงได้ถ้าอาการผู้บาดเจ็บทรุดลง เมคของอาณานิคมที่ซ่อมได้จะได้รับการซ่อมตามระบบของเกมจากเมคานิเตอร์ที่เปิดงาน ช่วยเหลือภาคสนาม และ ตีเหล็ก โดยทำตามปุ่มซ่อมอัตโนมัติ</SAR_Treat_Desc>
+  <SAR_Rescue_Label>ช่วยเหลือในสนามรบ</SAR_Rescue_Label>
+  <SAR_Rescue_Desc>ทำเครื่องหมายมนุษย์และสัตว์ที่ไม่เป็นศัตรูซึ่งหมดสภาพ ให้ลำเลียงหลังจากขั้นที่ทำเครื่องหมายไว้ก่อนหน้าเสร็จแล้ว จะใช้เตียงที่เหมาะสม รวมถึงเตียงสัตว์ หรือจุดช่วยเหลือที่ตั้งจากเมนูคลิกขวาของเครื่องมือนี้ เมคของอาณานิคมที่หมดสภาพจะถูกส่งไปที่จุดช่วยเหลือ</SAR_Rescue_Desc>
+  <SAR_Capture_Label>จับตัวตรงนี้</SAR_Capture_Label>
+  <SAR_Capture_Desc>ทำเครื่องหมายมนุษย์ที่เป็นศัตรูซึ่งหมดสภาพ ให้จับตัวตรงจุดก่อนรักษาหรือลำเลียง</SAR_Capture_Desc>
+  <SAR_SetRescuePoint>ตั้งจุดช่วยเหลือ</SAR_SetRescuePoint>
+  <SAR_ClearRescuePoint>ล้างจุดช่วยเหลือ</SAR_ClearRescuePoint>
+  <SAR_RescuePoint_Label>จุดช่วยเหลือ</SAR_RescuePoint_Label>
+  <SAR_RescuePoint_Desc>เลือกช่องปลอดภัยสำรอง ผู้ลำเลียงจะพาตัวละครที่ทำเครื่องหมายไว้มาที่นี่เฉพาะเมื่อไม่มีเตียงที่เหมาะสม</SAR_RescuePoint_Desc>
+  <SAR_OnlyHumanlike>ทำเครื่องหมายได้เฉพาะมนุษย์ร่างเนื้อที่ยังมีชีวิตและอยู่บนแผนที่</SAR_OnlyHumanlike>
+  <SAR_OnlyHumanlikeOrAnimal>เลือกมนุษย์ที่ยังมีชีวิต สัตว์ที่ไม่เป็นศัตรู หรือเมคของอาณานิคมที่ซ่อมได้บนแผนที่นี้</SAR_OnlyHumanlikeOrAnimal>
+  <SAR_HostileAnimalUnsupported>เลือกตัวละครมนุษย์หรือสัตว์ที่ไม่เป็นศัตรู เพื่อรักษาและช่วยเหลือในสนามรบ</SAR_HostileAnimalUnsupported>
+  <SAR_NoTreatmentNeeded>ตัวละครนี้ไม่มีบาดแผลที่ต้องรักษาในตอนนี้</SAR_NoTreatmentNeeded>
+  <SAR_TreatmentRequiresCapture>ตัวละครที่เป็นศัตรูต้องถูกทำเครื่องหมายจับตัวก่อน จึงจะทำเครื่องหมายรักษาภาคสนามได้</SAR_TreatmentRequiresCapture>
+  <SAR_MustBeDowned>ตัวละครนี้ต้องหมดสภาพอยู่</SAR_MustBeDowned>
+  <SAR_RescueRequiresCapture>ตัวละครที่เป็นศัตรูต้องถูกทำเครื่องหมายจับตัวก่อน จึงจะทำเครื่องหมายช่วยเหลือได้</SAR_RescueRequiresCapture>
+  <SAR_AlreadyInSafeBed>ตัวละครนี้อยู่บนเตียงที่เหมาะสมแล้ว</SAR_AlreadyInSafeBed>
+  <SAR_CaptureRequiresHostile>จับตัวตรงนี้ได้เฉพาะตัวละครที่เป็นศัตรูซึ่งหมดสภาพและยังไม่เป็นนักโทษ</SAR_CaptureRequiresHostile>
+  <SAR_InvalidRescuePoint>จุดช่วยเหลือต้องเป็นช่องที่ยืนได้และไม่อยู่ในหมอก</SAR_InvalidRescuePoint>
+  <SAR_CE_NoMedicine>ข้ามการรักษาภาคสนามของ {0}: การประคองอาการของ Combat Extended ต้องใช้เวชภัณฑ์</SAR_CE_NoMedicine>
+  <SAR_Settings_Category>Search and Rescue</SAR_Settings_Category>
+  <SAR_Settings_RescueWorkMode>กำลังคนช่วยเหลือ</SAR_Settings_RescueWorkMode>
+  <SAR_Settings_RescueWorkMode_Desc>โหมด ขนย้าย ใช้งานขนย้าย โหมด เน้นพยาบาล สำรองด้วยคนขนของ ให้พยาบาลจาก Nurse Job หรือ FSF Complex Jobs ทำก่อน โดยมีคนขนของช่วยเสริม โหมด พยาบาลเท่านั้น ใช้งานพยาบาลของม็อดที่เปิดอยู่ ผู้ช่วยเหลือแต่ละคนต้องเปิดประเภทงานที่โหมดที่เลือกต้องใช้</SAR_Settings_RescueWorkMode_Desc>
+  <SAR_Settings_RescueWorkMode_Hauling>ขนย้าย</SAR_Settings_RescueWorkMode_Hauling>
+  <SAR_Settings_RescueWorkMode_NursingPreferred>เน้นพยาบาล สำรองด้วยคนขนของ</SAR_Settings_RescueWorkMode_NursingPreferred>
+  <SAR_Settings_RescueWorkMode_NursingOnly>พยาบาลเท่านั้น</SAR_Settings_RescueWorkMode_NursingOnly>
+  <SAR_Settings_MedicalCoordinationMode>ขอบเขตการประสานงานการแพทย์</SAR_Settings_MedicalCoordinationMode>
+  <SAR_Settings_MedicalCoordinationMode_Desc>โหมด เฉพาะผู้ป่วยที่ทำเครื่องหมาย จัดตารางเฉพาะผู้ป่วยที่ผู้เล่นสั่งไว้ โหมด ประสานเหตุฉุกเฉินอัตโนมัติ ประสานการประคองอาการ การให้เลือด การรักษาการติดเชื้อ และการปฐมพยาบาลให้สมาชิกอาณานิคมด้วย โหมด ประสานการรักษาปกติทั้งหมด ขยายการประสานงานไปถึงทุกภาวะที่ต้องได้รับการรักษาอยู่</SAR_Settings_MedicalCoordinationMode_Desc>
+  <SAR_Settings_MedicalCoordinationMode_MarkedOnly>เฉพาะผู้ป่วยที่ทำเครื่องหมาย</SAR_Settings_MedicalCoordinationMode_MarkedOnly>
+  <SAR_Settings_MedicalCoordinationMode_EmergencyAuto>ประสานเหตุฉุกเฉินอัตโนมัติ</SAR_Settings_MedicalCoordinationMode_EmergencyAuto>
+  <SAR_Settings_MedicalCoordinationMode_AllTending>ประสานการรักษาปกติทั้งหมด</SAR_Settings_MedicalCoordinationMode_AllTending>
+  <SAR_Settings_NurseDetected>พบ Nurse Job แล้ว ใช้โหมดช่วยเหลือแบบพยาบาลได้</SAR_Settings_NurseDetected>
+  <SAR_Settings_NurseNotDetected>เปิด Nurse Job หรือ FSF Complex Jobs เพื่อใช้โหมดช่วยเหลือแบบพยาบาล ชุดม็อดตอนนี้ใช้โหมด ขนย้าย ได้</SAR_Settings_NurseNotDetected>
+  <SAR_Settings_Tab_General>ทั่วไป</SAR_Settings_Tab_General>
+  <SAR_Settings_Tab_Advanced>คัดแยกผู้ป่วยและขนส่งเสบียง</SAR_Settings_Tab_Advanced>
+  <SAR_Settings_Tab_Compatibility>ความเข้ากันได้</SAR_Settings_Tab_Compatibility>
+  <SAR_Settings_Section_Scope>การประสานงาน</SAR_Settings_Section_Scope>
+  <SAR_Settings_FieldRescueWorkType_Desc>เปิด ช่วยเหลือภาคสนาม ในแท็บ งาน แล้วตั้งลำดับความสำคัญโดยรวมของการช่วยเหลือ ต้องเปิดงานรักษา ผู้คุม ขนย้าย หรือพยาบาลด้วย ผู้ช่วยเหลือจึงจะทำงานแต่ละอย่างได้</SAR_Settings_FieldRescueWorkType_Desc>
+  <SAR_Settings_Section_Continuity>ความต่อเนื่อง</SAR_Settings_Section_Continuity>
+  <SAR_Settings_Section_Triage>น้ำหนักการคัดแยกผู้ป่วย</SAR_Settings_Section_Triage>
+  <SAR_Settings_Section_Logistics>การขนส่งเสบียงการแพทย์</SAR_Settings_Section_Logistics>
+  <SAR_Settings_PreemptRoutine>ขัดงานทำความสะอาดและป้อนอาหารผู้ป่วยเมื่อมีเหตุฉุกเฉิน</SAR_Settings_PreemptRoutine>
+  <SAR_Settings_PreemptRoutine_Desc>ให้การจับตัวและการรักษาฉุกเฉินแทรกงานทำความสะอาดหรืองานป้อนอาหารผู้ป่วยที่ทำเองอัตโนมัติได้ งานที่ผู้เล่นสั่งยังได้ทำก่อน</SAR_Settings_PreemptRoutine_Desc>
+  <SAR_Settings_EnableStandby>ให้ผู้ลำเลียงเข้าใกล้ผู้ป่วยที่กำลังได้รับการรักษา</SAR_Settings_EnableStandby>
+  <SAR_Settings_EnableStandby_Desc>เมื่อหมอกำลังเดินไปหรือกำลังรักษาอยู่จริง ผู้ลำเลียงจะเดินไปหาผู้ป่วยไว้ก่อนได้ เพื่อเริ่มลำเลียงได้ทันที</SAR_Settings_EnableStandby_Desc>
+  <SAR_Settings_StandbyLead>เวลาที่ผู้ลำเลียงมาถึงก่อน</SAR_Settings_StandbyLead>
+  <SAR_Settings_StandbyLead_Desc>ผู้ลำเลียงมาถึงก่อนเวลาที่คาดว่าการรักษาจะเสร็จได้นานเท่าใด ถ้าตั้งเป็นศูนย์ ผู้ลำเลียงจะออกเดินทางเมื่อเวลาเดินทางที่คาดไว้เท่ากับหรือมากกว่าเวลารักษาที่เหลือ</SAR_Settings_StandbyLead_Desc>
+  <SAR_Settings_MarkerMemory>จำเครื่องหมายล่าสุด</SAR_Settings_MarkerMemory>
+  <SAR_Settings_MarkerMemory_Desc>หลังคำสั่งเสร็จเองอัตโนมัติ ให้จำคำสั่งนั้นไว้ตามจำนวนชั่วโมงในเกมนี้ ถ้าตัวละครฟื้นแล้วหมดสภาพอีกในช่วงนั้น เครื่องหมายที่ใช้ได้จะกลับมา ตั้งเป็นศูนย์เพื่อปิดการทำงานนี้</SAR_Settings_MarkerMemory_Desc>
+  <SAR_Settings_BleedingSensitivity>ความไวต่อภาวะเลือดออกฉุกเฉิน</SAR_Settings_BleedingSensitivity>
+  <SAR_Settings_BleedingSensitivity_Desc>ปรับว่าการคัดแยกผู้ป่วยตอบสนองต่อเลือดออกแค่ไหน ค่าสูงขึ้นจะนำเลือดออกที่น้อยกว่าและยังไม่ได้รักษาเข้าสู่การรักษาฉุกเฉิน และประคองอาการนานขึ้น</SAR_Settings_BleedingSensitivity_Desc>
+  <SAR_Settings_BloodLossWarning>ช่วงเวลาคาดการณ์การเสียเลือด</SAR_Settings_BloodLossWarning>
+  <SAR_Settings_BloodLossWarning_Desc>ผู้ป่วยที่คาดว่าจะตายจากการเสียเลือดภายในจำนวนชั่วโมงในเกมนี้ จะถูกรับเข้าการประคองอาการฉุกเฉิน</SAR_Settings_BloodLossWarning_Desc>
+  <SAR_Settings_SurgeryPriority>ลำดับความสำคัญการลำเลียงเพื่อผ่าตัดด่วน</SAR_Settings_SurgeryPriority>
+  <SAR_Settings_SurgeryPriority_Desc>เพิ่มลำดับความสำคัญการลำเลียงให้ผู้ป่วยที่มีภาวะอันตรายถึงชีวิตซึ่งต้องผ่าตัด เพื่อให้ไปถึงเตียงและได้รับการรักษา ตั้งเป็นศูนย์เพื่อปิดโบนัสนี้</SAR_Settings_SurgeryPriority_Desc>
+  <SAR_Settings_TreatmentTransportPriority>ลำดับความสำคัญของการรักษาก่อนขนส่ง</SAR_Settings_TreatmentTransportPriority>
+  <SAR_Settings_TreatmentTransportPriority_Desc>เน้นประคองอาการผู้ป่วยก่อนการลำเลียงทั่วไป ส่วนการจับตัวมาก่อนเสมอตามลำดับขั้น</SAR_Settings_TreatmentTransportPriority_Desc>
+  <SAR_Settings_SwitchReluctance>ความลังเลของหมอในการเปลี่ยนผู้ป่วย</SAR_Settings_SwitchReluctance>
+  <SAR_Settings_SwitchReluctance_Desc>ค่าสูงขึ้นจะทำให้หมอต้องเห็นประโยชน์มากขึ้นก่อนเปลี่ยนไปรักษาผู้ป่วยคนอื่นตรงจังหวะที่หยุดรักษาได้อย่างปลอดภัย ลดการเดินและการสลับเป้าหมายไปมา</SAR_Settings_SwitchReluctance_Desc>
+  <SAR_Settings_MedicineDetour>ความเต็มใจอ้อมไปเอาเวชภัณฑ์</SAR_Settings_MedicineDetour>
+  <SAR_Settings_MedicineDetour_Desc>ค่าสูงขึ้นจะทำให้หมอและผู้ส่งเสบียงยอมอ้อมทางไปเอาเวชภัณฑ์หรืออุปกรณ์ที่มีประโยชน์มากขึ้น ความเร่งด่วน ความขาดแคลน และประโยชน์ต่อการรักษายังนำมาคิดอยู่</SAR_Settings_MedicineDetour_Desc>
+  <SAR_Settings_KitPatients>จำนวนผู้ป่วยต่อชุดภารกิจหนึ่งชุด</SAR_Settings_KitPatients>
+  <SAR_Settings_KitPatients_Desc>จำนวนผู้บาดเจ็บในตอนนั้นสูงสุดที่จะนำมาคิด เมื่อหมอวางแผนชุดภาคสนามสำหรับผู้ป่วยหลายคน</SAR_Settings_KitPatients_Desc>
+  <SAR_Settings_KitConsumables>จำนวนของสิ้นเปลืองต่อชุดภารกิจหนึ่งชุด</SAR_Settings_KitConsumables>
+  <SAR_Settings_KitConsumables_Desc>จำนวนสูงสุดของของสิ้นเปลืองแต่ละชนิดที่พกไปในภารกิจ อุปกรณ์ที่ใช้ซ้ำได้พกไปชิ้นเดียว</SAR_Settings_KitConsumables_Desc>
+  <SAR_Settings_FieldSupplyRadius>รัศมีผูกเสบียงภาคสนามกับผู้ป่วย</SAR_Settings_FieldSupplyRadius>
+  <SAR_Settings_FieldSupplyRadius_Desc>เสบียงที่อยู่ห่างจากผู้ป่วยไม่เกินจำนวนช่องนี้ นับเป็นงบเสบียงของผู้ป่วยคนนั้นได้ และจะถูกกันไว้ตลอดที่ยังมีการอ้างถึง</SAR_Settings_FieldSupplyRadius_Desc>
+  <SAR_Settings_Value_Percent>{0}%</SAR_Settings_Value_Percent>
+  <SAR_Settings_Value_Hours>{0} ชั่วโมงในเกม</SAR_Settings_Value_Hours>
+  <SAR_Settings_Value_Seconds>{0} วินาที</SAR_Settings_Value_Seconds>
+  <SAR_Settings_Value_Cells>{0} ช่อง</SAR_Settings_Value_Cells>
+  <SAR_Settings_ResetDefaults>คืนค่าเริ่มต้น</SAR_Settings_ResetDefaults>
+  <SAR_Settings_Compatibility_Title>ความเข้ากันได้กับม็อดอื่น</SAR_Settings_Compatibility_Title>
+  <SAR_Settings_Compatibility_Desc>ม็อดที่เปิดอยู่แสดงก่อน ชี้เมาส์ที่แถวเพื่อดูรายละเอียดการรองรับ ผสานระบบ คือเพิ่มคำสั่งช่วยเหลือ ผู้ช่วยเหลือ หรือแหล่งเสบียง เข้ากันได้ คือรองรับการตั้งค่า การรู้จักงาน และการทำงานแบบประสานกัน ไม่ได้เปิดใช้ คือม็อดที่ปิดอยู่หรือยังไม่ได้ติดตั้ง</SAR_Settings_Compatibility_Desc>
+  <SAR_Settings_Compatibility_Mod>ม็อดอื่น</SAR_Settings_Compatibility_Mod>
+  <SAR_Settings_Compatibility_Status>สถานะ</SAR_Settings_Compatibility_Status>
+  <SAR_Settings_Compatibility_TooltipActive>{0}
+
+{1}</SAR_Settings_Compatibility_TooltipActive>
+  <SAR_Settings_Compatibility_TooltipDisabled>ไม่ได้เปิดใช้ การรองรับเมื่อเปิดใช้: {0}
+
+{1}</SAR_Settings_Compatibility_TooltipDisabled>
+  <SAR_Compatibility_Status_Integration>ผสานระบบ</SAR_Compatibility_Status_Integration>
+  <SAR_Compatibility_Status_Compatible>เข้ากันได้</SAR_Compatibility_Status_Compatible>
+  <SAR_Compatibility_Status_Partial>บางส่วน</SAR_Compatibility_Status_Partial>
+  <SAR_Compatibility_Status_Incompatible>ไม่เข้ากัน</SAR_Compatibility_Status_Incompatible>
+  <SAR_Compatibility_Status_Disabled>ไม่ได้เปิดใช้</SAR_Compatibility_Status_Disabled>
+  <SAR_Compatibility_CombatExtended>ใช้การประคองอาการของ CE การจองเวชภัณฑ์ตามจำนวน การเข้าถึงของที่พกอยู่ และขีดจำกัดความจุของ CE</SAR_Compatibility_CombatExtended>
+  <SAR_Compatibility_MoreInjuries>ประสานการกู้ชีพ (CPR) การเปิดทางเดินหายใจ การกระตุกหัวใจ การห้ามเลือด สายรัดห้ามเลือด น้ำเกลือ และถุงเลือด การบาดเจ็บที่รักษาได้ด้วยการผ่าตัดเท่านั้นจะเพิ่มลำดับความสำคัญการลำเลียง</SAR_Compatibility_MoreInjuries>
+  <SAR_Compatibility_MSE2>นำภาวะอันตรายเข้ามาคิดในการคัดแยกผู้ป่วย และให้ความสำคัญกับการลำเลียงผู้ป่วยที่มีเหตุฉุกเฉินซึ่งต้องรักษาข้างเตียง MSE2 ให้การรักษาด้วยการผ่าตัดเฉพาะทาง ชิ้นส่วนย่อยของอวัยวะเทียม และอุปกรณ์ ผ่านระบบข้างเตียงของตัวเอง</SAR_Compatibility_MSE2>
+  <SAR_Compatibility_EPOE>ทำงานผ่านระบบสุขภาพและการผ่าตัดมาตรฐาน ตัวฝัง การเปลี่ยนอวัยวะ การตัดอวัยวะ และการผ่าตัดตามนัด ใช้คำสั่งผ่าตัดของ EPOE และของเกม</SAR_Compatibility_EPOE>
+  <SAR_Compatibility_SmartMedicine>รองรับฉบับสานต่อของ MemeGoddess และ PES7 เปิด Smart Medicine ตัวหลักได้ครั้งละหนึ่งตัวเท่านั้น ใช้การเลือกเวชภัณฑ์และจุดรักษาชั่วคราวของม็อดนั้น และกันเสบียงภาคสนามที่มอบหมายไว้ การเติมเสบียงและการส่งเสบียงของ SAR ทำให้เวชภัณฑ์ที่ตัวละครอื่นพกอยู่ใช้กับการประคองอาการของ CE ได้</SAR_Compatibility_SmartMedicine>
+  <SAR_Compatibility_Pharmacist>อ่านคำแนะนำเวชภัณฑ์ตามความรุนแรงและประเภทตัวละครของม็อดนั้น โดยยังใช้ระดับเวชภัณฑ์สูงสุดของตัวละครตามเกมเป็นข้อจำกัดตายตัว</SAR_Compatibility_Pharmacist>
+  <SAR_Compatibility_ChooseMedicine>อ่านกลุ่มเวชภัณฑ์ นโยบายตามระยะบาดแผล การจัดลำดับ และการครอบคลุมรายบาดแผลของม็อดนั้น เพื่อใช้กับงบเสบียง ชุดภารกิจ การส่งเสบียง และการรักษาขั้นสุดท้าย</SAR_Compatibility_ChooseMedicine>
+  <SAR_Compatibility_MedicalTab>อ่านการตั้งค่าการรักษาพยาบาลรายตัวละครล่าสุดในการวางแผนทุกรอบ การเปลี่ยนในตารางจะมีผลกับการมอบหมายชุดถัดไป</SAR_Compatibility_MedicalTab>
+  <SAR_Compatibility_Defaults>ค่าเริ่มต้นของกลุ่มตัวละครสุดท้ายแล้วใช้การตั้งค่าการรักษาพยาบาลมาตรฐานของตัวละคร ซึ่ง Search and Rescue อ่านโดยตรง</SAR_Compatibility_Defaults>
+  <SAR_Compatibility_EmergencyTransfusions>สร้างงานให้เลือดหนึ่งถุงตามระบบของม็อดนั้น และหาฮีโมเจนได้จากผู้ป่วย ผู้ช่วยเหลือ แผนที่ หรือที่เก็บของพกพาที่รองรับ</SAR_Compatibility_EmergencyTransfusions>
+  <SAR_Compatibility_HemogenDirect>ให้ฮีโมเจนฉุกเฉินเมื่อไม่มี Emergency Transfusions โดยใช้งานตามระบบของม็อดนั้น</SAR_Compatibility_HemogenDirect>
+  <SAR_Compatibility_DeathRattle>ให้ความสำคัญกับการลำเลียงผู้ที่อยู่ในภาวะไม่มีชีพจร ขาดออกซิเจน อวัยวะล้มเหลว และโคม่าตามระบบของม็อดนั้น โดยไม่สร้างงานรักษาที่ไร้ประโยชน์ เมื่อร่างกายกลับมาทำงานได้ ลำดับความสำคัญที่เพิ่มจะหายไป การผ่าตัดและการช่วยชีวิตยังเป็นงานของระบบเดิม</SAR_Compatibility_DeathRattle>
+  <SAR_Compatibility_RH2FirstAid>ใช้งานปฐมพยาบาลภาคสนามของ RH2 เมื่อไม่ได้เปิด Combat Extended และบันทึกว่าเป็นสิทธิ์ดูแลผู้ป่วยจากภายนอก</SAR_Compatibility_RH2FirstAid>
+  <SAR_Compatibility_RH2Arrest>ใช้งานจับกุมตรงจุดของ RH2 สำหรับขั้นจับตัว</SAR_Compatibility_RH2Arrest>
+  <SAR_Compatibility_DubsRimkit>ใช้ชุดการแพทย์ที่สวมอยู่และชาร์จแล้วโดยอัตโนมัติ เมื่อเปิดปุ่มรักษาอัตโนมัติของม็อดนั้น ทำตามนโยบายเวชภัณฑ์ และประเมินใหม่หลังรักษาครบหนึ่งรอบ การประคองอาการของ CE ยังได้ทำก่อน งาน Rimkit ที่สั่งเองทำงานแบบเดิม</SAR_Compatibility_DubsRimkit>
+  <SAR_Compatibility_TraumaTeam>รู้ว่าทีมมีสิทธิ์ดูแลผู้ป่วยตั้งแต่ก่อนงานแรก รู้จักงานรักษาและงานขนส่งของทีม และปล่อยสิทธิ์ดูแลที่ค้างอยู่เมื่อไม่มีผู้ช่วยเหลือของทีมที่ยังทำงานได้เหลืออยู่</SAR_Compatibility_TraumaTeam>
+  <SAR_Compatibility_Strata>ผู้ช่วยเหลือเดินไปหาผู้บาดเจ็บที่อยู่ชั้นอื่นได้ และพาขึ้นลงบันไดไปถึงเตียง</SAR_Compatibility_Strata>
+  <SAR_Compatibility_AsAboveSoBelow2>การประมาณเวลาเดินทางของการช่วยเหลือและการรักษาคิดเส้นทางผ่านบันไดระหว่างชั้น</SAR_Compatibility_AsAboveSoBelow2>
+  <SAR_Compatibility_MovePatient>ถามระบบย้ายตัวของผู้ป่วยว่าควรใช้เตียงพยาบาลเตียงใด ก่อนจะกลับไปใช้การหาเตียงของเกม</SAR_Compatibility_MovePatient>
+  <SAR_Compatibility_MedPod>รู้จักการรับเข้าและการใช้งานพ็อด เครื่องหมาย SAR ที่ยังไม่มีผู้รับงานจะให้พ็อดรับผู้ป่วยตามระบบของม็อดนั้น ส่วนการดูแลที่ SAR รับงานแล้วจะอยู่ในขั้นเดิม การเลือกพ็อดและการรักษายังเป็นของระบบเดิม</SAR_Compatibility_MedPod>
+  <SAR_Compatibility_Casevac>ผู้ช่วยเหลือที่ได้รับมอบหมายทั้ง ช่วยเหลือภาคสนาม และ CASEVAC จะเริ่มการลำเลียงที่ยังไม่มีใครดูแลก่อน แล้วจึงเข้าร่วมทีมที่มีอยู่หรือยกระดับการขนส่งของ SAR ที่อยู่ใกล้ คำสั่งที่สั่งเองยังคุมได้ตามเดิม</SAR_Compatibility_Casevac>
+  <SAR_Compatibility_SmarterCapture>WorkGiver จับตัวอัตโนมัติของม็อดนั้นเข้าร่วมการตรวจสิทธิ์ถือครองร่วมกัน ส่วนการจับตัวที่ผู้เล่นสั่งยังมีอำนาจสูงสุด</SAR_Compatibility_SmarterCapture>
+  <SAR_Compatibility_PickUpAndHaul>เก็บเสบียงที่มอบหมายให้ผู้ป่วยและแผนการแพทย์ปัจจุบันไว้ให้ใช้รักษาในสนามรบได้</SAR_Compatibility_PickUpAndHaul>
+  <SAR_Compatibility_Hospitality>ประสานการช่วยเหลือผ่านเตียงมาตรฐาน สถานะแขก และความสัมพันธ์ระหว่างฝ่าย การตั้งค่าและระบบของ Hospitality ดูแลการต้อนรับ ค่าบริการ และกิจกรรมของผู้มาเยือน</SAR_Compatibility_Hospitality>
+  <SAR_Compatibility_VehicleFramework>ยานพาหนะของผู้เล่นที่จอดอยู่และเข้าถึงได้ ใช้เป็นแหล่งของบรรทุกสำหรับชุดการแพทย์และการส่งเสบียงได้ การพาผู้ป่วยขึ้นยานและการดูแลในยานให้ใช้คำสั่งของยานพาหนะและม็อดที่เกี่ยวข้อง</SAR_Compatibility_VehicleFramework>
+  <SAR_Compatibility_NurseJob>มีโหมดช่วยเหลือแบบขนย้าย เน้นพยาบาล และพยาบาลเท่านั้น การดูแลประคับประคองใช้งานพยาบาล โดยมีหมอเป็นตัวสำรองเมื่อเหมาะสม</SAR_Compatibility_NurseJob>
+  <SAR_Compatibility_ComplexJobs>อ่านลำดับความสำคัญของงานพยาบาล (Nurse) สำหรับโหมดช่วยเหลือแบบพยาบาลและการดูแลประคับประคอง การรักษาปกติใช้งานรักษา</SAR_Compatibility_ComplexJobs>
+  <SAR_Compatibility_YaOpt>ชุดการเลือกงานที่มีงานของ SAR จะทำทีละงานตามลำดับ เพื่อรักษาการมอบหมายการช่วยเหลือและสิทธิ์ถือครองทรัพยากร ชุดงานอื่นยังสแกนแบบขนานได้</SAR_Compatibility_YaOpt>
+  <SAR_Compatibility_WorkTab>อ่านลำดับความสำคัญย่อยของ SAR การกู้ชีพ (CPR) การจัดการทางเดินหายใจ การกระตุกหัวใจ และการให้เลือดโดยหมอของ More Injuries ต้องเปิดงานย่อยของเกมที่ตรงกันด้วย งานพยาบาลยังเป็นสิทธิ์แยกต่างหาก</SAR_Compatibility_WorkTab>
+  <SAR_Compatibility_SleekWorkPriorities>อ่านการตั้งค่าแยกตามงานของ Sleek ที่เปิดไว้สำหรับงานของ SAR และงานการแพทย์ของเกม ส่วน ช่วยเหลือภาคสนาม และประเภทงานต้นทางของงานนั้นยังคงสิทธิ์ของตัวเอง ลำดับความสำคัญแบบขยายจะนำมาใช้ในการจับคู่</SAR_Compatibility_SleekWorkPriorities>
+  <SAR_Compatibility_MechWorkTab>อ่านการตั้งค่างานโดยละเอียดของเมคในอาณานิคม เมื่อตัดสินว่าเมคเข้าสายงานใดในสนามรบได้บ้าง</SAR_Compatibility_MechWorkTab>
+  <SAR_Compatibility_WVCWorkModes>ทำตามโหมดการทำงานเพิ่มเติมของเมคและอำนาจการทำงานที่มีผลจริงของโหมดนั้น</SAR_Compatibility_WVCWorkModes>
+  <SAR_Compatibility_SearchDestroy>Search and Destroy ควบคุมการรบตอนเกณฑ์พล หลังปลดพลแล้ว ตัวละครเข้าร่วม ค้นหาและช่วยเหลือ ได้ตามการตั้งค่างานของตัวเอง</SAR_Compatibility_SearchDestroy>
+  <SAR_Compatibility_CommonSense>หลังรักษาแล้ว การทำความสะอาดอัตโนมัติจะหลีกทางให้งานช่วยเหลือที่เหลือ คิวงานที่ผู้เล่นสั่งยังคงคำสั่งเดิม</SAR_Compatibility_CommonSense>
+  <SAR_Compatibility_PriorityTreatment>รู้จักงานรักษาภาคสนาม งานเสบียง งานของ CE, More Injuries และ RH2 ผู้ช่วยเหลือจึงยังถูกนับว่าไม่ว่างระหว่างทำงาน</SAR_Compatibility_PriorityTreatment>
+  <SAR_Compatibility_TreatDyingFirst>การรักษาปกติใช้การเรียงความเร่งด่วนของม็อดนั้น SAR ประสานผู้ป่วยที่รับเข้าแล้วด้วยการจับคู่รวม งานที่ผู้เล่นสั่งได้ทำก่อน</SAR_Compatibility_TreatDyingFirst>
+  <SAR_Compatibility_StabilizeBleeding>การห้ามเลือดที่ผู้เล่นสั่งได้ทำก่อน การใช้ร่วมกับเครื่องหมาย SAR เข้ากันได้บางส่วน การทำงานของงานยังรอทดสอบในเกมจริง</SAR_Compatibility_StabilizeBleeding>
+  <SAR_Compatibility_AlliesHelpful>พันธมิตรรับช่วงได้เมื่อ SAR ไม่มีงานดูแลที่ทำได้ การดูแลที่รับงานแล้วและการจับตัวเป้าหมายที่ทำเครื่องหมายซึ่งยังเป็นศัตรูอยู่ยังได้ทำก่อน คำสั่งที่สั่งเองยังได้รับการปกป้อง</SAR_Compatibility_AlliesHelpful>
+  <SAR_Compatibility_NoOneLeftBehind>เมื่อผู้แบกฝ่ายศัตรูเริ่มลำเลียงพวกเดียวกันแล้ว การลำเลียงนั้นมีอำนาจเหนือกว่า ศัตรูที่ทำเครื่องหมายจับตัวไว้จึงอาจหลบหนีไปก่อนที่ผู้ช่วยเหลือจะเข้าถึง</SAR_Compatibility_NoOneLeftBehind>
+  <SAR_Compatibility_StayInBed>การรักษาภาคสนาม การส่งเสบียง และการขนส่ง แทรกงานนอนพักบนเตียงตอนว่างของม็อดนั้นได้</SAR_Compatibility_StayInBed>
+  <SAR_Compatibility_GrievousWounds>ความเสียหายส่วนที่ล้นทำให้เกิดบาดแผลปกติ ซึ่งนำมาคิดในคะแนนเลือดออก ความรุนแรง และการรักษาโดยอัตโนมัติ</SAR_Compatibility_GrievousWounds>
+  <SAR_Compatibility_VFEMedical>เตียงพยาบาลและเวชภัณฑ์ที่เพิ่มเข้ามาใช้นิยามตามเกม จึงหาพบเองโดยอัตโนมัติ</SAR_Compatibility_VFEMedical>
+  <SAR_Compatibility_SensibleBedOwnership>ตรวจความเหมาะสมของเตียงพยาบาลและเจ้าของเตียงปัจจุบันก่อนย้ายทุกครั้ง เพื่อเลือกที่หมายที่เหมาะสม</SAR_Compatibility_SensibleBedOwnership>
+  <SAR_Compatibility_YokaiVillage>สัตว์ร่างเนื้อที่ไม่เป็นศัตรูรับการรักษาและการช่วยเหลือได้ด้วยเวชภัณฑ์มาตรฐานและเตียงสัตว์ การจับตัวใช้กับเป้าหมายที่เป็นมนุษย์</SAR_Compatibility_YokaiVillage>
+  <SAR_Compatibility_Hardworking>อ่านการตั้งค่าของ Hardworking และทำตามสิทธิ์การหยุด การติดตาม ตารางเวลา และการพัก ให้ใช้โหมดการทำงานที่แน่นอนสำหรับการจ่ายงานอัตโนมัติของ SAR การทำงานเฉพาะเผ่าพันธุ์ยังรอทดสอบในเกม</SAR_Compatibility_Hardworking>
+  <SAR_Compatibility_Paniel>Paniel ยังใช้การเลือกเวชภัณฑ์และการรักษาของตัวเอง ไม่รวมหัตถการฉุกเฉินทางชีวภาพ การซ่อมเต็มรูปแบบใช้ PN_Repair และชุดซ่อมของม็อดนั้นที่เตียง การรักษาบาดแผลตามระบบเดิมทดสอบเล่นแล้ว การซ่อมเต็มรูปแบบข้างเตียงยังรอทดสอบเฉพาะ</SAR_Compatibility_Paniel>
+  <SAR_Compatibility_Androids>ดรอยด์กลไกใช้การเลือกชิ้นส่วนซ่อมและ TendPatient ตามระบบเดิม ChjAndroid ยังใช้เวชภัณฑ์ปกติ ไม่รวมหัตถการฉุกเฉินทางชีวภาพ การซ่อมเต็มรูปแบบใช้ขั้นตอนผ่าตัดตามระบบเดิม การรักษาบาดแผลตามระบบเดิมทดสอบเล่นแล้ว การซ่อมเต็มรูปแบบข้างเตียงยังรอทดสอบเฉพาะ</SAR_Compatibility_Androids>
+  <SAR_Compatibility_AndroidsExpanded>ใช้ระบบตัวละครและการซ่อมของ Androids การดูแลด้วยชิ้นส่วนซ่อมของ ChjSpacerDroid ทดสอบเล่นแล้ว เผ่าพันธุ์อื่นและความสามารถพิเศษยังรอทดสอบเฉพาะ</SAR_Compatibility_AndroidsExpanded>
+  <SAR_Compatibility_DmsCore>ออโตมาทรอยด์ของผู้เล่นที่ซ่อมได้ใช้การซ่อมและจุดลำเลียงตามระบบเดิม งานซ่อมใช้สิทธิ์ดูแลผู้ป่วยร่วมกัน ร่างที่ถูกปิดการทำงานยังอยู่ในการควบคุมและขั้นตอนการฟื้นคืนของระบบเดิม</SAR_Compatibility_DmsCore>
+  <SAR_Compatibility_DmsSynthetic>ออโตมาทรอยด์ซินธ์ใช้การซ่อมแบบเมค หน่วยที่ควบคุมอยู่และมีงานรักษาหรืองานขนย้าย เข้าร่วมได้ผ่านปุ่มสลับการช่วยเหลือ ตามโหมดการทำงานและสถานะพลังงานของตัวเอง</SAR_Compatibility_DmsSynthetic>
+  <SAR_Compatibility_DmsMobileDragoon>ผู้ขับที่เป็นคนได้รับการรักษาและการช่วยเหลือตามปกติ การบำรุงรักษาเอ็กโซสูทยังเป็นของ Exosuit Framework การใช้อุปกรณ์ร่วมกันยังรอทดสอบเฉพาะ</SAR_Compatibility_DmsMobileDragoon>
+  <SAR_Compatibility_DmsAncientCorps>หน่วยของผู้เล่นที่ซ่อมได้ใช้กฎผู้ป่วยแบบเมค ออโตมาทรอยด์รบขนาดใหญ่และการใช้อุปกรณ์ร่วมกันยังรอทดสอบเฉพาะ</SAR_Compatibility_DmsAncientCorps>
+  <SAR_Compatibility_DmsMotorized>ยานพาหนะของผู้เล่นที่จอดอยู่เปิดให้ใช้เสบียงการแพทย์ในที่เก็บของบรรทุกผ่าน Vehicle Framework การบำรุงรักษายานพาหนะ การขึ้นยาน และการรักษาบนยาน ใช้ระบบของยานพาหนะ</SAR_Compatibility_DmsMotorized>
+  <SAR_Compatibility_DmsJointOperations>งานซ่อมภาคสนามเฉพาะทางเข้าร่วมระบบสิทธิ์ดูแลการรักษา การจัดตารางงานของเกมจ่ายงานซ่อมของ Tinker ส่วน SAR มอบหมายเมคานิเตอร์ไปซ่อมออโตมาทรอยด์ของผู้เล่นที่เข้าข่าย</SAR_Compatibility_DmsJointOperations>
+</LanguageData>
