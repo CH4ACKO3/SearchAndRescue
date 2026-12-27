@@ -59,22 +59,32 @@ try {
     # Finish first-run self-update before installing the saved login state.
     $bootstrap = & "$steam/steamcmd.exe" '+quit' 2>&1
     if ($LASTEXITCODE -notin @(0,7)) { throw "SteamCMD initialization failed (exit $LASTEXITCODE). No login attempted." }
-    [IO.File]::WriteAllBytes("$steam/config/config.vdf",[Convert]::FromBase64String($env:STEAM_CONFIG_VDF_BASE64))
+    $config="$steam/config/config.vdf"
+    $seed=[Convert]::FromBase64String($env:STEAM_CONFIG_VDF_BASE64)
+    [IO.File]::WriteAllBytes($config,$seed)
     Restore-SteamSession $steam
+    $canRetry=![Linq.Enumerable]::SequenceEqual([IO.File]::ReadAllBytes($config),$seed)
     $login=@('+@ShutdownOnFailedCommand','1','+@NoPromptForPassword','1','+login',$env:STEAM_USERNAME)
-    Push-Location -LiteralPath $steam
-    try {
-        $probe=& "$steam/steamcmd.exe" @login +quit 2>&1
-        $code=$LASTEXITCODE
-    } finally { Pop-Location }
     # A fresh runner's console output varies. Check the actual owner login before any upload.
     $accountId=76561198282827726L-76561197960265728L
     $log="$steam/logs/connection_log.txt"
-    $accepted=(Test-Path $log) -and (Select-String -LiteralPath $log -SimpleMatch "RecvMsgClientLogOnResponse() : [U:1:$accountId] 'OK'" -Quiet)
-    if ($code -or !$accepted) {
+    while ($true) {
+        if (Test-Path $log) { Remove-Item -LiteralPath $log }
+        Push-Location -LiteralPath $steam
+        try {
+            $probe=& "$steam/steamcmd.exe" @login +quit 2>&1
+            $code=$LASTEXITCODE
+        } finally { Pop-Location }
+        if (!$code -and (Test-Path $log) -and (Select-String -LiteralPath $log -SimpleMatch "RecvMsgClientLogOnResponse() : [U:1:$accountId] 'OK'" -Quiet)) { break }
         $text=$probe -join ' '
         $rejected=$text -match 'Invalid Password|InvalidPassword|Access Denied|Expired|Revoked'
         $timeout=$text -match 'timeout|timed out|No Connection'
+        if ($canRetry -and $rejected -and !$timeout) {
+            Write-Host 'Steam session cache rejected. Retrying once with the configured seed.'
+            [IO.File]::WriteAllBytes($config,$seed)
+            $canRetry=$false
+            continue
+        }
         throw "SteamCMD owner login failed (exit=$code, rejected=$rejected, timeout=$timeout). No upload attempted."
     }
     Save-SteamSession $steam
