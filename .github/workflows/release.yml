@@ -140,7 +140,6 @@ jobs:
           STEAM_SESSION_OUTPUT: ${{ runner.temp }}/sar-session.json
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
           STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
-          STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
           STEAM_CONFIG_VDF_BASE64: ${{ secrets.STEAM_CONFIG_VDF_BASE64 }}
         run: ./Tools/CI/PublishWorkshop.ps1 -ArtifactRoot package
       - name: Save encrypted Steam session
@@ -182,7 +181,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           STEAM_SESSION_OUTPUT: ${{ runner.temp }}/sar-session.json
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
-          STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
           STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
           STEAM_CONFIG_VDF_BASE64: ${{ secrets.STEAM_CONFIG_VDF_BASE64 }}
         run: |
@@ -242,7 +240,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           STEAM_SESSION_OUTPUT: ${{ runner.temp }}/sar-session.json
           STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
-          STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
           STEAM_REFRESH_TOKEN: ${{ secrets.STEAM_REFRESH_TOKEN }}
           STEAM_CONFIG_VDF_BASE64: ${{ secrets.STEAM_CONFIG_VDF_BASE64 }}
         run: |

@@ -2,7 +2,7 @@
 
 工作流：`.github/workflows/release.yml`。普通 main 提交、PR 和手动运行会构建、打包，并验证工坊上传参数。推送 `v*` 标签还会创建 GitHub Release；Steam 上传由仓库变量单独控制。
 
-当前已配置四项 Secrets 并启用标签发布。2026-09-06 的 [云端只读验证](https://github.com/CH4ACKO3/SearchAndRescue/actions/runs/34030863356) 已通过 SteamCMD 登录、双语读取和条目所有权检查；`v0.1.0-alpha.2` 已发布到工坊；[远端下载与双语描述补验](https://github.com/CH4ACKO3/SearchAndRescue/actions/runs/34031451219) 全部通过，下载文件逐项匹配发布清单。原标签任务因成功输出匹配过严而显示失败，文件实际上传成功，后续补验完成了发布流程。兼容性说明维护在 [中文清单](../compatibility/README.zh-CN.md) / [English](../compatibility/README.md)，工坊主页链接到 GitHub。
+当前使用三项 Secrets 并启用标签发布。2026-09-06 的 [云端只读验证](https://github.com/CH4ACKO3/SearchAndRescue/actions/runs/34030863356) 已通过 SteamCMD 登录、双语读取和条目所有权检查；`v0.1.0-alpha.2` 已发布到工坊；[远端下载与双语描述补验](https://github.com/CH4ACKO3/SearchAndRescue/actions/runs/34031451219) 全部通过，下载文件逐项匹配发布清单。原标签任务因成功输出匹配过严而显示失败，文件实际上传成功，后续补验完成了发布流程。兼容性说明维护在 [中文清单](../compatibility/README.zh-CN.md) / [English](../compatibility/README.md)，工坊主页链接到 GitHub。
 
 ## 发布版本
 
@@ -22,7 +22,6 @@ git push origin v0.1.0-alpha.2
 在 GitHub Settings → Environments → `steam-workshop` 配置以下 Secrets：
 
 - `STEAM_USERNAME`：条目所有者的 Steam 登录名。
-- `STEAM_PASSWORD`：该账号的密码。
 - `STEAM_REFRESH_TOKEN`：通过下面的本机登录工具完成 Steam Guard 后获得的持久登录令牌，供双语发布器使用。
 - `STEAM_CONFIG_VDF_BASE64`：在本机 SteamCMD 完成 Steam Guard 验证后，`config/config.vdf` 的 Base64 内容。
 
@@ -40,20 +39,19 @@ Get-Content "$env:TEMP/sar-steam-token.txt" -Raw | gh secret set STEAM_REFRESH_T
 Remove-Item -LiteralPath "$env:TEMP/sar-steam-token.txt"
 ```
 
-首次在本机配置另外三项 Secrets，可在仓库根目录自己的 PowerShell 终端执行：
+首次在本机配置另外两项 Secrets，可在仓库根目录自己的 PowerShell 终端执行：
 
 ```powershell
 gh secret set STEAM_USERNAME --env steam-workshop
-gh secret set STEAM_PASSWORD --env steam-workshop
 ```
 
-两个命令分别在交互提示中输入 Steam 登录名和密码。然后运行 SteamCMD，在其终端输入 `login 你的登录名`，完成密码与 Steam Guard 提示后输入 `quit`。本机已下载的入口是 `D:/Projects/rimworld/work/steam-authorization/steamcmd/steamcmd.exe`。
+在交互提示中输入 Steam 登录名。然后运行 SteamCMD，在其终端输入 `login 你的登录名`，完成密码与 Steam Guard 提示后输入 `quit`。本机已下载的入口是 `D:/Projects/rimworld/work/steam-authorization/steamcmd/steamcmd.exe`。
 
 ```powershell
 [Convert]::ToBase64String([IO.File]::ReadAllBytes('D:/Projects/rimworld/work/steam-authorization/steamcmd/config/config.vdf')) | gh secret set STEAM_CONFIG_VDF_BASE64 --env steam-workshop
 ```
 
-四项 Secrets 配置好后，运行仅验证授权的云端任务：
+三项 Secrets 配置好后，运行仅验证授权的云端任务：
 
 ```powershell
 gh workflow run release.yml --ref main -f verify_steam=true
@@ -69,7 +67,7 @@ gh workflow run release.yml --ref main -f verify_steam=true
 
 `steam-session-state` Actions artifact 保存 AES-256-GCM 加密后的 SteamCMD `config/config.vdf`，保留 90 天。密钥从高熵 `STEAM_REFRESH_TOKEN` 派生，认证数据绑定当前 Steam 账号和工坊条目。明文配置只存在于 runner 临时目录，任务结束即清理。刷新令牌变化时自动回退到初始配置重新建立缓存。
 
-缓存从本仓库最近一轮产物读取，跨版本标签复用。三个 Steam 任务共享并发锁，保证前一轮保存状态后再开始下一轮。普通构建和 PR 不使用这些 Secrets。密码认证作为缓存不可用时的回退，成功后会保存新状态。
+缓存从本仓库最近一轮产物读取，跨版本标签复用。三个 Steam 任务共享并发锁，保证前一轮保存状态后再开始下一轮。普通构建和 PR 不使用这些 Secrets。SteamCMD 无法确认作者账号登录时会在上传前停止，避免触发无人确认的 Steam Guard 请求。
 
 对于文件已经上传、后续核验中断的版本，可以传入原发布 run ID，只下载核验远端文件，并在文件哈希完全匹配后补齐描述及该记录的双语更新说明：
 

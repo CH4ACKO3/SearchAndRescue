@@ -41,7 +41,7 @@ $vdf = '"workshopitem"' + "`n{`n" + '  "appid" "294100"' + "`n" + '  "publishedf
 $vdfPath=Join-Path $root 'workshop-upload.vdf'
 [IO.File]::WriteAllText($vdfPath,$vdf,[Text.UTF8Encoding]::new($false))
 if ($DryRun) { Write-Host 'PASS: checksums, release identity and content VDF and bilingual payload validated. No Steam login/upload performed.'; return }
-foreach ($key in @('STEAM_USERNAME','STEAM_PASSWORD','STEAM_CONFIG_VDF_BASE64','STEAM_REFRESH_TOKEN')) {
+foreach ($key in @('STEAM_USERNAME','STEAM_CONFIG_VDF_BASE64','STEAM_REFRESH_TOKEN')) {
     if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($key))) { throw "Missing steam-workshop environment secret: $key" }
 }
 $publisher=Join-Path $root 'publisher/WorkshopPublisher.dll'
@@ -61,19 +61,30 @@ try {
     if ($LASTEXITCODE -notin @(0,7)) { throw "SteamCMD initialization failed (exit $LASTEXITCODE). No login attempted." }
     [IO.File]::WriteAllBytes("$steam/config/config.vdf",[Convert]::FromBase64String($env:STEAM_CONFIG_VDF_BASE64))
     Restore-SteamSession $steam
-    # Try the persisted login token before password authentication. This probe performs no writes to Workshop.
+    $login=@('+@ShutdownOnFailedCommand','1','+@NoPromptForPassword','1','+login',$env:STEAM_USERNAME)
     Push-Location -LiteralPath $steam
     try {
-        $probe=& "$steam/steamcmd.exe" '+@ShutdownOnFailedCommand' '1' '+@NoPromptForPassword' '1' '+login' $env:STEAM_USERNAME '+quit' 2>&1
-        $cachedLogin=$LASTEXITCODE -eq 0 -and ($probe -join "`n") -match 'Waiting for user info\.\.\.\s*OK'
+        $probe=& "$steam/steamcmd.exe" @login +quit 2>&1
+        $code=$LASTEXITCODE
     } finally { Pop-Location }
-    $probeGuard=($probe -join "`n") -match '(?i)Steam Guard|two.factor|AccountLogonDenied|auth.*code|confirm.*sign.in'
-    Write-Host "SteamCMD cached login accepted: $cachedLogin; guardRequested=$probeGuard"
-    # Capture output instead of streaming login/session details into public Actions logs.
-    $arguments=@('+@ShutdownOnFailedCommand','1','+@NoPromptForPassword','1','+login',$env:STEAM_USERNAME)
-    if (!$cachedLogin) { $arguments+=$env:STEAM_PASSWORD }
-    if (!$CheckOnly -and !$VerifyPublished) { $arguments+=@('+workshop_build_item',$vdfPath) }
-    if ($VerifyPublished) { $arguments+=@('+workshop_download_item','294100','3796056278','validate') }
+    # A fresh runner's console output varies. Check the actual owner login before any upload.
+    $accountId=76561198282827726L-76561197960265728L
+    $log="$steam/logs/connection_log.txt"
+    $accepted=(Test-Path $log) -and (Select-String -LiteralPath $log -SimpleMatch "RecvMsgClientLogOnResponse() : [U:1:$accountId] 'OK'" -Quiet)
+    if ($code -or !$accepted) {
+        $text=$probe -join ' '
+        $rejected=$text -match 'Invalid Password|InvalidPassword|Access Denied|Expired|Revoked'
+        $timeout=$text -match 'timeout|timed out|No Connection'
+        throw "SteamCMD owner login failed (exit=$code, rejected=$rejected, timeout=$timeout). No upload attempted."
+    }
+    Save-SteamSession $steam
+    if ($CheckOnly) {
+        Write-Host 'PASS: SteamCMD login and bilingual ownership verified. No Workshop writes performed.'
+        return
+    }
+    $arguments=$login
+    if (!$VerifyPublished) { $arguments+=@('+workshop_build_item',$vdfPath) }
+    else { $arguments+=@('+workshop_download_item','294100','3796056278','validate') }
     $arguments+='+quit'
     Push-Location -LiteralPath $steam
     try {
@@ -81,30 +92,22 @@ try {
         $exitCode=$LASTEXITCODE
     } finally { Pop-Location }
     $text=$output -join "`n"
-    if ($exitCode -eq 0 -and $text -match 'Waiting for user info\.\.\.\s*OK') { Save-SteamSession $steam }
+    if ($exitCode -eq 0) { Save-SteamSession $steam }
     # Emit only fixed diagnostic categories; raw authentication output remains private.
-    Write-Host ("SteamCMD diagnostics: exit={0}; userInfoComplete={1}; guardRequested={2}; invalidPassword={3}; networkFailure={4}" -f
-        $exitCode, ($text -match 'Waiting for user info\.\.\.\s*OK'),
+    Write-Host ("SteamCMD diagnostics: exit={0}; guardRequested={1}; networkFailure={2}" -f
+        $exitCode,
         ($text -match '(?i)Steam Guard|two.factor|AccountLogonDenied|auth.*code|confirm.*sign.in'),
-        ($text -match '(?i)InvalidPassword|Invalid Password'),
         ($text -match '(?i)NoConnection|No Connection|Failed to connect|timeout'))
     Write-Host ("SteamCMD Workshop diagnostics: parseFailure={0}; uploadFailure={1}; accessDenied={2}; resultCodes={3}" -f
         ($text -match '(?i)Failed to parse|KeyValues Error|Error while parsing'),
         ($text -match '(?i)Failed to (?:update|publish)|Error.*(?:upload|update item)'),
         ($text -match '(?i)AccessDenied|Access Denied|InsufficientPrivilege'),
         (([regex]::Matches($text, '(?i)(?:result|error)(?: code)?[ :=]+([0-9]+)') | ForEach-Object { $_.Groups[1].Value }) -join ','))
-    if ($CheckOnly) {
-        if ($exitCode -ne 0 -or $text -notmatch 'Waiting for user info\.\.\.\s*OK') { throw 'SteamCMD login check failed. Refresh Steam Guard locally; no Workshop content was changed.' }
-        Write-Host 'PASS: SteamCMD login and bilingual ownership verified. No Workshop writes performed.'
-        return
-    }
     $verifyFiles=$VerifyPublished
     if (!$VerifyPublished -and $exitCode -eq 0) {
         # SteamCMD success wording varies. Verify the actual files after an accepted
         # upload instead of depending on a particular console message.
-        $verifyArguments=@('+@ShutdownOnFailedCommand','1','+@NoPromptForPassword','1','+login',$env:STEAM_USERNAME)
-        if (!$cachedLogin) { $verifyArguments+=$env:STEAM_PASSWORD }
-        $verifyArguments+=@('+workshop_download_item','294100','3796056278','validate','+quit')
+        $verifyArguments=$login+@('+workshop_download_item','294100','3796056278','validate','+quit')
         Push-Location -LiteralPath $steam
         try {
             $downloadOutput=& "$steam/steamcmd.exe" @verifyArguments 2>&1

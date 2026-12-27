@@ -112,8 +112,19 @@ static class WorkshopChangeNotes
     }
     public static async Task Verify(PublishedFile service,string root,uint timestamp=0)
     {
-        if (timestamp == 0) timestamp=await Latest(service);
-        foreach (var note in Load(root))
+        var notes=Load(root);
+        if (timestamp == 0)
+        {
+            timestamp=await Latest(service);
+            // A manual Steam upload may have one bilingual entry instead of two translations.
+            var entry=await Read(service,timestamp,0);
+            if (Normalize(entry.change_description)==Normalize(string.Join("\n\n",notes.Select(n=>n.Text))))
+            {
+                Console.WriteLine($"Verified combined English and Chinese change note, timestamp {timestamp}.");
+                return;
+            }
+        }
+        foreach (var note in notes)
         {
             var actual=await Read(service,timestamp,note.Language);
             if (actual.language != note.Language || Normalize(actual.change_description) != Normalize(note.Text))
