@@ -354,10 +354,11 @@ namespace SearchAndRescue
                 return;
             }
 
-            // Existing saves and new colonies begin with their current workforce enabled,
-            // preserving the mod's previous behavior. Pawns joining later are opt-in.
+            // Only seed human work priorities on the starting map. Travellers bring their
+            // own priorities, including an explicit zero, to new maps.
             fieldResponders.AddRange(map.mapPawns.AllPawnsSpawned
                 .Where(CanToggleFieldResponder)
+                .Where(pawn => map.IsStartingMap || pawn.workSettings == null || pawn.RaceProps?.Humanlike != true)
                 .Where(pawn => !fieldResponders.Contains(pawn)));
             fieldResponderRosterInitialized = true;
         }
