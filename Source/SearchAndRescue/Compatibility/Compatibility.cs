@@ -1107,11 +1107,15 @@ namespace SearchAndRescue
             return defName == "CP_FirstAid" || defName == "ProvideFirstAid";
         }
 
+        internal static double MedicineBenefit(Thing medicine) =>
+            1.0d + medicine.GetStatValue(StatDefOf.MedicalPotency) * 0.25d;
+
         internal static IReadOnlyList<MedicalTreatmentOption> FindTreatmentOptions(
             Pawn doctor,
             Pawn patient,
             MedicalCarePlan plan,
-            MedicalResourceLedger ledger)
+            MedicalResourceLedger ledger,
+            bool skipMedicine = false)
         {
             if (doctor == null || patient == null || plan == null || ledger == null)
             {
@@ -1212,7 +1216,7 @@ namespace SearchAndRescue
             // and minimum-quality rules); SAR only filters that exact result through its shared
             // cross-patient ledger. Without Smart Medicine, preserve the normal inventory/potency
             // ordering and expose patient-referenced field deliveries as additional candidates.
-            if (plan.EssentialMedicineRounds > 0 && canTend)
+            if (!skipMedicine && plan.EssentialMedicineRounds > 0 && canTend)
             {
                 IEnumerable<Thing> availableMedicines = ledger.AvailableMedicines(doctor, patient)
                     .Where(thing => !ceStabilizeAvailable ||
@@ -1326,7 +1330,7 @@ namespace SearchAndRescue
                         medicineRoundBudget,
                         locallyHeld,
                         false,
-                        1.0d + candidateMedicine.GetStatValue(StatDefOf.MedicalPotency) * 0.25d,
+                        MedicineBenefit(candidateMedicine),
                         routeDistance));
                 }
             }

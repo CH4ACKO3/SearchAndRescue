@@ -24,6 +24,22 @@ namespace SearchAndRescue
             FindLoadedType("SmartMedicine.DefaultCareFix")?.GetMethod("GetComp",
                 BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy));
 
+        internal static bool CanBoundSmartMedicineSearch()
+        {
+            // Find can temporarily raise the pawn's care setting for a wound override.
+            if (!UsesSmartMedicine || UsesChooseYourMedicine || UsesPharmacist || UsesCombatExtended ||
+                MultiLevelRescue.BandsReady || !ModsConfig.IsActive("Memegoddess.SmartMedicine")) return false;
+            try
+            {
+                return SmartHediffCare.Value?.Invoke(null, null) is IDictionary<Hediff, MedicalCareCategory> care &&
+                       care.Count == 0;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
         private static bool TryGetSmartMedicineCare(Pawn patient, out MedicalCareCategory care)
         {
             care = MedicalCareCategory.NoCare;

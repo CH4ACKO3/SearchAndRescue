@@ -2201,8 +2201,7 @@ namespace SearchAndRescue
 
                 preemptionCandidates ??= AllCareCandidates();
                 Pawn replacement = FindTravelPreemptionTarget(
-                    doctor,
-                    currentPatient,
+                    assignment,
                     now,
                     preemptionCandidates,
                     out double replacementWeight);
@@ -2260,12 +2259,13 @@ namespace SearchAndRescue
         }
 
         private Pawn FindTravelPreemptionTarget(
-            Pawn doctor,
-            Pawn currentPatient,
+            ActiveAssignment assignment,
             int now,
             IEnumerable<Pawn> careCandidates,
             out double bestWeight)
         {
+            Pawn doctor = assignment.Worker;
+            Pawn currentPatient = assignment.Target;
             HashSet<Pawn> unavailable = new HashSet<Pawn>(activeByTarget.Keys);
             foreach (PendingAssignment pending in pendingByWorker.Values)
             {
@@ -2274,10 +2274,33 @@ namespace SearchAndRescue
 
             Pawn best = null;
             bestWeight = 0d;
+            double? maxBenefit = null;
+            bool? boundSearch = null;
             foreach (Pawn patient in careCandidates)
             {
                 if (patient == currentPatient || unavailable.Contains(patient) ||
                     !TargetReadyForStage(patient, SearchAndRescueStage.Treat, now)) continue;
+                if (boundSearch ??= Compatibility.CanBoundSmartMedicineSearch())
+                {
+                    if (!maxBenefit.HasValue)
+                    {
+                        maxBenefit = MaxMedicineBenefit(doctor);
+                        // Staying is worth at least the best non-medicine option plus continuity.
+                        if (assignment.Stage == SearchAndRescueStage.Treat)
+                            bestWeight = Math.Max(0d, EdgeWeight(doctor, currentPatient, SearchAndRescueStage.Treat,
+                                skipMedicine: true) + TravelContinuityWeight(doctor, currentPatient, assignment, now));
+                    }
+
+                    // Give the best medicine a direct route and zero scarcity or detour cost.
+                    // Devices and dry tending are scored normally. Only a contender needs Find.
+                    var optimistic = new MedicalTreatmentOption(MedicalIntervention.VanillaTend, null,
+                        1, true, false, maxBenefit.Value,
+                        MultiLevelRescue.TravelDistance(doctor, doctor.Position, patient.Position));
+                    // Keep near-ties on the exact path despite rounding of two leg distances.
+                    if (TreatmentEdgeWeight(doctor, patient, optimistic) + 0.001d <= bestWeight &&
+                        EdgeWeight(doctor, patient, SearchAndRescueStage.Treat, skipMedicine: true) <= bestWeight)
+                        continue;
+                }
                 double weight = EdgeWeight(doctor, patient, SearchAndRescueStage.Treat);
                 // Strict comparison preserves the original stable ordering on ties.
                 if (weight > bestWeight)
@@ -2287,6 +2310,22 @@ namespace SearchAndRescue
                 }
             }
             return best;
+        }
+
+        private double MaxMedicineBenefit(Pawn doctor)
+        {
+            double maximum = 1d;
+            void Include(Thing thing)
+            {
+                if (thing?.def.IsMedicine == true)
+                    maximum = Math.Max(maximum, Compatibility.MedicineBenefit(thing));
+            }
+            foreach (Thing thing in map.listerThings.ThingsInGroup(ThingRequestGroup.Medicine)) Include(thing);
+            foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+                if (pawn.inventory != null)
+                    foreach (Thing thing in pawn.inventory.innerContainer) Include(thing);
+            Include(doctor.carryTracker?.CarriedThing);
+            return maximum;
         }
 
         private double TravelContinuityWeight(Pawn doctor, Pawn currentPatient, ActiveAssignment assignment, int now)
@@ -3255,9 +3294,10 @@ namespace SearchAndRescue
             Pawn patient,
             MedicalCarePlan plan,
             bool allowExternalInventory = true,
-            SearchAndRescueStage stage = SearchAndRescueStage.Treat)
+            SearchAndRescueStage stage = SearchAndRescueStage.Treat,
+            bool skipMedicine = false)
         {
-            return SelectTreatmentOption(worker, patient, plan, out _, allowExternalInventory, stage);
+            return SelectTreatmentOption(worker, patient, plan, out _, allowExternalInventory, stage, skipMedicine);
         }
 
         private MedicalTreatmentOption SelectTreatmentOption(
@@ -3266,7 +3306,8 @@ namespace SearchAndRescue
             MedicalCarePlan plan,
             out double bestWeight,
             bool allowExternalInventory = true,
-            SearchAndRescueStage stage = SearchAndRescueStage.Treat)
+            SearchAndRescueStage stage = SearchAndRescueStage.Treat,
+            bool skipMedicine = false)
         {
             MedicalTreatmentOption best = null;
             bestWeight = double.NaN;
@@ -3275,7 +3316,7 @@ namespace SearchAndRescue
             double? urgency = null;
             int? deadline = null;
             foreach (MedicalTreatmentOption option in
-                     Compatibility.FindTreatmentOptions(worker, patient, plan, medicalResources))
+                     Compatibility.FindTreatmentOptions(worker, patient, plan, medicalResources, skipMedicine))
             {
                 if (!FieldTreatmentBoundary.AllowsOption(patient, option.Intervention, stage)) continue;
                 if (!allowExternalInventory && option.Resource != null)
@@ -4920,7 +4961,7 @@ namespace SearchAndRescue
             return report.ToString();
         }
 
-        private double EdgeWeight(Pawn worker, Pawn patient, SearchAndRescueStage stage)
+        private double EdgeWeight(Pawn worker, Pawn patient, SearchAndRescueStage stage, bool skipMedicine = false)
         {
             IntVec3 interactionPosition = patient.Position;
             ActiveAssignment active = null;
@@ -4992,7 +5033,8 @@ namespace SearchAndRescue
                             worker,
                             patient,
                             plan,
-                            allowExternalInventory: stage != SearchAndRescueStage.FollowupTreat, stage: stage);
+                            allowExternalInventory: stage != SearchAndRescueStage.FollowupTreat, stage: stage,
+                            skipMedicine: skipMedicine);
                         return option.IsValid ? TreatmentEdgeWeight(worker, patient, option, stage) : 0d;
                     }
                 case SearchAndRescueStage.Rescue:
