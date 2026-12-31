@@ -5,6 +5,9 @@ namespace SearchAndRescue
 {
     internal static class TargetEligibility
     {
+        private static readonly bool CaptureExpansionActive =
+            CompatibilityRegistry.IsModActive("ferny.CaptureExpansion");
+
         public static bool IsLivingFleshPawn(Pawn pawn)
         {
             return pawn != null && pawn.Spawned && !pawn.Dead && pawn.RaceProps.IsFlesh;
@@ -43,12 +46,9 @@ namespace SearchAndRescue
                 return false;
             }
 
-            // Anomaly entities/mutants that belong on a holding platform must not be fed
-            // through the prisoner-bed Capture driver. Containment can be added later as a
-            // distinct stage with its own destination and reservations.
-            // Ordinary humans also have this comp with Anomaly enabled. CanBeCaptured
-            // describes its current state, not whether this pawn belongs on a platform.
+            // Capture Expansion marks every humanlike as a platform target, including ordinary prisoners.
             return !ModsConfig.AnomalyActive ||
+                   (CaptureExpansionActive && !pawn.IsMutant && !pawn.RaceProps.IsAnomalyEntity) ||
                    pawn.TryGetComp<CompHoldingPlatformTarget>()?.StudiedAtHoldingPlatform != true;
         }
     }
